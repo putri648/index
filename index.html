@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio 5 Tahun Mendatang</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      padding: 20px;
+    }
+
+    .container {
+      width: 80%;
+      margin: auto;
+      background: white;
+      border: 1px solid #ccc;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    /* BANNER */
+    .banner {
+      width: 100%;
+      height: 250px;
+      background-color: #3498db;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .banner-text {
+      position: absolute;
+      color: white;
+      background: rgba(0,0,0,0.4);
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    /* ISI */
+    .content {
+      display: flex;
+      min-height: 500px;
+    }
+
+    /* MENU KIRI */
+    .sidebar {
+      width: 30%;
+      background-color: #f1c40f;
+      padding: 20px;
+    }
+
+    .sidebar ul {
+      list-style: disc;
+      padding-left: 20px;
+    }
+
+    .sidebar ul li {
+      margin: 15px 0;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #333;
+      transition: 0.3s;
+    }
+
+    .sidebar ul li:hover {
+      color: #8b0000;
+      transform: translateX(5px);
+    }
+
+    .sidebar ul li.active {
+      color: #8b0000;
+      text-decoration: underline;
+    }
+
+    /* KONTEN KANAN */
+    .main-content {
+      width: 70%;
+      background-color: #b56b6b;
+      padding: 25px;
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .tab-content h2 {
+      margin-bottom: 15px;
+      font-size: 28px;
+    }
+
+    .tab-content p, .tab-content li {
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .tab-content ul {
+      padding-left: 20px;
+      margin-top: 10px;
+    }
+
+    /* KHUSUS PROFIL */
+    .profil-box {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .profil-foto {
+      width: 180px;
+      text-align: center;
+    }
+
+    .profil-foto img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .profil-foto h3 {
+      margin-top: 10px;
+      font-size: 20px;
+      color: #fff;
+    }
+
+    .profil-text {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    /* FOOTER */
+    .footer {
+      background-color: #33b5ad;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .container {
+        width: 95%;
+      }
+
+      .content {
+        flex-direction: column;
+      }
+
+      .sidebar,
+      .main-content {
+        width: 100%;
+      }
+
+      .sidebar ul li {
+        font-size: 18px;
+      }
+
+      .tab-content h2 {
+        font-size: 24px;
+      }
+
+      .tab-content p, .tab-content li {
+        font-size: 16px;
+      }
+
+      .profil-box {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .profil-text {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- BANNER ATAS -->
+    <div class="banner">
+      <!-- ganti banner.jpg dengan nama foto banner kamu -->
+      <img src="https://tse4.mm.bing.net/th/id/OIP.uwHBxk_hZ0PpH2uQylnunwHaNK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Banner Portofolio">
+      <div class="banner-text">PORTOFOLIO 5 TAHUN MENDATANG AMANDA PUTRI</div>
+    
+    </div>
+
+    <!-- BAGIAN TENGAH -->
+    <div class="content">
+
+      <!-- MENU -->
+      <div class="sidebar">
+        <ul>
+          <li class="menu active" onclick="showContent('profil', this)">Profil</li>
+          <li class="menu" onclick="showContent('pendidikan', this)">Riwayat Pendidikan</li>
+          <li class="menu" onclick="showContent('organisasi', this)">Riwayat Organisasi</li>
+          <li class="menu" onclick="showContent('pekerjaan', this)">Riwayat Pekerjaan</li>
+          <li class="menu" onclick="showContent('karya', this)">Karya Tulis/Produk</li>
+        </ul>
+      </div>
+
+      <!-- KONTEN -->
+      <div class="main-content">
+
+        <!-- PROFIL -->
+        <div id="profil" class="tab-content active">
+          <h2>Profil</h2>
+
+          <div class="profil-box">
+            <div class="profil-foto">
+              <!-- ganti profil.jpg dengan foto profil kamu -->
+              <img src="fotoamanda.jpeg" alt="Foto Profil">
+              <h3>Amanda Putri</h3>
+            </div>
+
+            <div class="profil-text">
+              <p><b>Nama:</b> Amanda Putri</p>
+              <p><b>Program Studi:</b> Sistem Informasi</p>
+              <p><b>Cita-cita 5 Tahun Mendatang: </b>saya ingin menjadi seorang profesional di bidang IT yang mampu mengembangkan website dan memberikan solusi digital yang bermanfaat.
+  </p>
+              <br>
+              <p>
+             Selain itu, saya juga bercita-cita menjadi pengusaha sukses di bidang digital atau online dengan memanfaatkan teknologi sebagai peluang usaha. Saya ingin membangun bisnis sendiri,mengembangkan usaha berbasis  digital, dan suatu saat menjadi CEO atau pemimpin dari perusahaan yang saya dirikan sendiri. Dengan kerja keras, semangat belajar, dan konsistensi, saya yakin dapat mewujudkan impian tersebut.</p>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIWAYAT PENDIDIKAN -->
+        <div id="pendidikan" class="tab-content">
+          <h2>Riwayat Pendidikan</h2>
+          <ul>
+            <li>SD : SD NEGRI 132</li>
+            <li>SMP : SMP Negeri 14 SAROLANGUN</li>
+            <li>SMA : SMA Negeri 7 SAROLANGUN</li>
+            <li>Kuliah : S1 Sistem Informasi</li>
+            <li>Target 5 Tahun : Lulus kuliah dengan hasil terbaik dan melanjutkan S2 di universitas terbaik</li>
+          </ul>
+        </div>
+
+        <!-- RIWAYAT ORGANISASI -->
+        <div id="organisasi" class="tab-content">
+          <h2>Riwayat Organisasi</h2>
+          <ul>
+            <li>Mengikuti organisasi atau komunitas kewirausahaan untuk menambah pengalaman di bidang usaha dan bisnis online.</li>
+            <li>Panitia kegiatan kampus</li>
+            <li>Anggota organisasi mahasiswa</li>
+            <li>Target 5 Tahun : Menjadi pribadi yang aktif, komunikatif, dan mampu memimpin tim</li>
+          </ul>
+        </div>
+
+        <!-- RIWAYAT PEKERJAAN -->
+        <div id="pekerjaan" class="tab-content">
+          <h2>Riwayat Pekerjaan</h2>
+          <ul>
+            <li>Web Developer di perusahaan atau instansi yang bergerak di bidang teknologi.</li>
+            <li>Freelancer / jasa digital di bidang pembuatan website atau pengelolaan media digital.</li>
+            <li>Pemilik usaha digital atau online yang membangun bisnis sendiri berbasis teknologi.</li>
+            <li>CEO / pemimpin usaha sendiri yang mengelola dan mengembangkan bisnis digital menjadi lebih besar.</li>
+          </ul>
+        </div>
+
+        <!-- KARYA -->
+        <div id="karya" class="tab-content">
+          <h2>Karya Tulis / Produk</h2>
+          <ul>
+            <li>Website portofolio pribadi</li>
+            <li>Project database menggunakan MySQL</li>
+            <li>Artikel atau karya tulis tentang teknologi</li>
+            <li>Aplikasi web sederhana berbasis HTML, CSS, dan JavaScript</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      "Jangan biarkan rasa takut menghalangi impianmu."
+    </div>
+
+  </div>
+
+  <script>
+    function showContent(contentId, element) {
+      // sembunyikan semua konten
+      let contents = document.querySelectorAll('.tab-content');
+      contents.forEach(content => {
+        content.classList.remove('active');
+      });
+
+      // hapus active dari semua menu
+      let menus = document.querySelectorAll('.menu');
+      menus.forEach(menu => {
+        menu.classList.remove('active');
+      });
+
+      // tampilkan konten yang dipilih
+      document.getElementById(contentId).classList.add('active');
+
+      // beri tanda active pada menu
+      element.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
